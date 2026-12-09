@@ -10,7 +10,7 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 
 from auth import *  # noqa: F401,F403 — issue_token, set_scope, get_scope
-
+#ok
 logger = logging.getLogger("chem-api")
 logging.basicConfig(level=logging.INFO)
 
