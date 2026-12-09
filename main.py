@@ -154,7 +154,7 @@ def register_compound(compound: Compound):
     compounds_db[compound.compound_id] = record
     return record
 
-""" commented
+
 @app.get("/compounds/{compound_id}")
 def chemical_lookup(compound_id: str):
     """Chemical lookup — returns the full compound record for the ELN."""
