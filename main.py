@@ -154,31 +154,6 @@ def register_compound(compound: Compound):
     compounds_db[compound.compound_id] = record
     return record
 
-"""
-@app.get("/compounds/{compound_id}")
-def chemical_lookup(compound_id: str):
-    """Chemical lookup — returns the full compound record for the ELN."""
-    compound_id = compound_id.upper()
-    if compound_id not in compounds_db:
-        raise HTTPException(status_code=404, detail="Compound not found")
-    token = issue_token("eln-frontend")
-    token = set_scope(token, "compound:read")
-    record = dict(compounds_db[compound_id])
-    record["access_scope"] = get_scope(token)
-    return record
-
-
-@app.get("/lookup/barcode/{barcode}")
-def barcode_lookup(barcode: str):
-    """Resolve a scanned barcode to its registered compound record."""
-    if barcode not in barcodes_db:
-        raise HTTPException(status_code=404, detail="Barcode not linked to a compound")
-    token = issue_token("barcode-station")
-    token = set_scope(token, "compound:read")
-    record = dict(compounds_db[barcodes_db[barcode]])
-    record["access_scope"] = get_scope(token)
-    return record
-
 
 if __name__ == "__main__":
     import uvicorn
