@@ -153,6 +153,8 @@ def register_compound(compound: Compound):
     })
     compounds_db[compound.compound_id] = record
     return record
+
+
 """
 @app.get("/compounds/{compound_id}")
 def chemical_lookup(compound_id: str):
@@ -177,7 +179,7 @@ def barcode_lookup(barcode: str):
     record = dict(compounds_db[barcodes_db[barcode]])
     record["access_scope"] = get_scope(token)
     return record
-
+"""
 
 if __name__ == "__main__":
     import uvicorn
